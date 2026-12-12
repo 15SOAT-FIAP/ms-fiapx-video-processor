@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: ms-fiapx-video-processor
+  # banco desligado até a persistência ser configurada
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
