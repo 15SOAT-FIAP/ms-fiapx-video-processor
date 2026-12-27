@@ -1,13 +1,16 @@
 spring:
   application:
     name: ms-fiapx-video-processor
-  # banco desligado até a persistência ser configurada
   autoconfigure:
     exclude:
       - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
       - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
 
 processor:
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    endpoint: ${AWS_ENDPOINT_URL:}
+    bucket: ${S3_BUCKET}
   ffmpeg:
     path: ${FFMPEG_PATH:ffmpeg}
     frames-per-second: ${FFMPEG_FRAMES_PER_SECOND:1}
