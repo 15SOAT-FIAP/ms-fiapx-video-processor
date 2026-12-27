@@ -14,7 +14,6 @@ import java.util.stream.Stream;
 
 public class FfmpegFrameExtractor implements FrameExtractor {
 
-    // Seis dígitos mantêm a ordem alfabética igual à ordem dos frames em vídeos longos
     private static final String FRAME_PATTERN = "frame_%06d.png";
     private static final String FRAME_FILE_REGEX = "frame_\\d+\\.png";
     private static final int ERROR_OUTPUT_LIMIT = 2000;

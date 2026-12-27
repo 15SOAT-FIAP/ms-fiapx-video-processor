@@ -15,7 +15,6 @@ import java.util.Objects;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// Roda o ffmpeg de verdade: precisa do binário no PATH ou em FFMPEG_PATH
 class FfmpegFrameExtractorIT {
 
     private static final String FFMPEG = Objects.requireNonNullElse(System.getenv("FFMPEG_PATH"), "ffmpeg");
