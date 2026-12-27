@@ -117,7 +117,6 @@ class ProcessVideoServiceTest {
         verifyNoInteractions(videoStorage, statusPublisher);
     }
 
-    // Cria um arquivo na pasta de trabalho para o teste conferir que ela é apagada no final
     private void downloadVideoIntoWorkDirectory() {
         when(videoStorage.download(eq(ORIGINAL_FILE_KEY), workDirectory.capture()))
                 .thenAnswer(invocation -> Files.createFile(invocation.<Path>getArgument(1).resolve("video.mp4")));

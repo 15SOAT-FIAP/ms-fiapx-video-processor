@@ -38,7 +38,6 @@ public class ProcessVideoService implements ProcessVideoUseCase {
             return;
         }
 
-        // Fora do try: se a publicação falhar, a exceção sobe e a mensagem volta para a fila
         statusPublisher.completed(video.id(), video.resultFileKey());
     }
 

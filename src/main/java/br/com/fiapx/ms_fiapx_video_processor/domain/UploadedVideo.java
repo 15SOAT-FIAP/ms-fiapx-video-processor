@@ -8,7 +8,6 @@ import java.util.regex.Pattern;
 
 public record UploadedVideo(UUID id, String originalFileKey) {
 
-    // Mesmo formato de chave que o ms-fiapx-video-api gera ao registrar o vídeo
     private static final Pattern ORIGINAL_FILE_KEY = Pattern.compile(
             "videos/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/original");
 
