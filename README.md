@@ -30,6 +30,7 @@ O processor não expõe API REST, então não tem `controllers` nem `presenters`
 
 - JDK 25
 - [ffmpeg](https://ffmpeg.org/download.html) no `PATH`, ou o caminho do binário em `FFMPEG_PATH`. Ele extrai os frames na aplicação e também roda nos testes de integração (`*IT`), que geram um vídeo sintético na hora
+- Docker, para os testes de integração do S3, que sobem o LocalStack com Testcontainers
 
 ```bash
 ./mvnw verify   # testes unitários, testes de integração e gate de cobertura
@@ -39,11 +40,16 @@ O processor não expõe API REST, então não tem `controllers` nem `presenters`
 
 ## Variáveis de ambiente
 
-| Variável                   | Descrição                                        | Padrão   |
-|----------------------------|--------------------------------------------------|----------|
-| `FFMPEG_PATH`              | Caminho do binário do ffmpeg                     | `ffmpeg` |
-| `FFMPEG_FRAMES_PER_SECOND` | Quantos frames são extraídos por segundo de vídeo | `1`      |
-| `FFMPEG_TIMEOUT`           | Tempo máximo de extração de um vídeo             | `10m`    |
+| Variável                   | Descrição                                                         | Padrão      |
+|----------------------------|-------------------------------------------------------------------|-------------|
+| `S3_BUCKET`                | Bucket dos vídeos e dos resultados. **Obrigatória**               | -           |
+| `AWS_REGION`               | Região da AWS                                                     | `us-east-1` |
+| `AWS_ENDPOINT_URL`         | Endpoint alternativo da AWS, só para o LocalStack no ambiente local | -           |
+| `FFMPEG_PATH`              | Caminho do binário do ffmpeg                                      | `ffmpeg`    |
+| `FFMPEG_FRAMES_PER_SECOND` | Quantos frames são extraídos por segundo de vídeo                 | `1`         |
+| `FFMPEG_TIMEOUT`           | Tempo máximo de extração de um vídeo                              | `10m`       |
+
+As credenciais da AWS vêm da cadeia padrão do SDK: na AWS Academy, a `LabRole` do nó; no ambiente local, credenciais fictícias do LocalStack em `AWS_ACCESS_KEY_ID` e `AWS_SECRET_ACCESS_KEY`.
 
 ---
 
