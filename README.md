@@ -26,6 +26,27 @@ O processor não expõe API REST, então não tem `controllers` nem `presenters`
 
 ---
 
+## Pré-requisitos
+
+- JDK 25
+- [ffmpeg](https://ffmpeg.org/download.html) no `PATH`, ou o caminho do binário em `FFMPEG_PATH`. Ele extrai os frames na aplicação e também roda nos testes de integração (`*IT`), que geram um vídeo sintético na hora
+
+```bash
+./mvnw verify   # testes unitários, testes de integração e gate de cobertura
+```
+
+---
+
+## Variáveis de ambiente
+
+| Variável                   | Descrição                                        | Padrão   |
+|----------------------------|--------------------------------------------------|----------|
+| `FFMPEG_PATH`              | Caminho do binário do ffmpeg                     | `ffmpeg` |
+| `FFMPEG_FRAMES_PER_SECOND` | Quantos frames são extraídos por segundo de vídeo | `1`      |
+| `FFMPEG_TIMEOUT`           | Tempo máximo de extração de um vídeo             | `10m`    |
+
+---
+
 ## Documentação adicional
 
 As decisões de arquitetura valem para os dois microsserviços e ficam registradas no repositório do `ms-fiapx-video-api`:
