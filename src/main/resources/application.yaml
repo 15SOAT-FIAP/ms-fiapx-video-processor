@@ -6,3 +6,9 @@ spring:
     exclude:
       - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
       - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
+
+processor:
+  ffmpeg:
+    path: ${FFMPEG_PATH:ffmpeg}
+    frames-per-second: ${FFMPEG_FRAMES_PER_SECOND:1}
+    timeout: ${FFMPEG_TIMEOUT:10m}
